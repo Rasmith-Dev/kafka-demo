@@ -1,0 +1,17 @@
+package com.example.kafka2603.demo.kafka;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.kafka.annotation.KafkaListener;
+import org.springframework.stereotype.Service;
+
+@Service
+public class KafkaConsumer {
+
+    private static final Logger logger = LoggerFactory.getLogger(KafkaConsumer.class);
+
+    @KafkaListener( topics = "firstTopic", groupId = "myGroup")
+    public void consume(String message){
+        logger.info(String.format("Message Recieved -> : %s", message));
+    }
+}
