@@ -9,9 +9,9 @@
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>com.example.kafka2603</groupId>
-	<artifactId>demo</artifactId>
+    <artifactId>kafka-demo</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name>demoKafka</name>
+    <name>kafka-demo</name>
 	<description>Kafka project for Spring Boot</description>
 	<url/>
 	<licenses>

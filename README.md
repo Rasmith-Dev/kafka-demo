@@ -1,66 +1,167 @@
 # demoKafka - Spring Boot Kafka Project
 
-This is a Spring Boot application demonstrating how to integrate and use Apache Kafka for message processing. It includes support for both plain text and JSON message formats.
+This is a Spring Boot application demonstrating how to integrate Apache Kafka with a REST API for publishing and consuming messages.
 
-## Features
+The project supports:
+- Plain text messaging
+- JSON-based object messaging using Spring Kafka and Jackson
 
-- **Kafka Producer**: Sends messages to Kafka topics.
-- **Kafka Consumer**: Listens and consumes messages from Kafka topics.
-- **JSON Support**: Handles complex data objects using Jackson and Spring Kafka serializers/deserializers.
-- **REST Endpoints**: Simple API to trigger message publishing.
+---
 
-## Prerequisites
+## 🚀 Features
+
+- Kafka Producer – Sends messages to Kafka topics
+- Kafka Consumer – Listens using `@KafkaListener`
+- JSON Serialization/Deserialization
+- REST API integration with Kafka
+- Separate endpoints for String and JSON messages
+
+---
+
+## 🛠 Prerequisites
 
 - Java 17
-- Apache Kafka (running on `localhost:9092`)
-- Maven
+- Apache Kafka running on `localhost:9092`
+- Maven 3+
 
-## Getting Started
+---
 
-1.  **Clone the repository**:
-    ```bash
-    git clone <repository-url>
-    cd demoKafka
-    ```
+## ⚙️ Kafka Setup (Local - KRaft Mode)
 
-2.  **Configure Kafka**:
-    Ensure your Kafka broker is running on `localhost:9092`. You can update the configuration in `src/main/resources/application.properties`.
+Start Kafka:
 
-3.  **Build the project**:
-    ```bash
-    ./mvnw clean install
-    ```
+```bash
+bin/kafka-server-start.sh config/server.properties
+```
 
-4.  **Run the application**:
-    ```bash
-    ./mvnw spring-boot:run
-    ```
+Verify broker:
 
-## API Endpoints
+```bash
+bin/kafka-topics.sh --bootstrap-server localhost:9092 --list
+```
 
-### Publish Plain Text Message
-- **URL**: `GET /api/v1/kafka/publish`
-- **Query Parameter**: `message` (String)
-- **Example**: `http://localhost:8080/api/v1/kafka/publish?message=HelloKafka`
+---
 
-### Publish JSON Message
-- **URL**: `POST /api/v1/kafka/publishJson`
-- **Body**: `User` object (JSON)
-- **Example Body**:
-  ```json
-  {
-    "id": 1,
-    "firstName": "John",
-    "lastName": "Doe"
-  }
-  ```
-- **Example URL**: `http://localhost:8080/api/v1/kafka/publishJson`
+## 📦 Build & Run
 
-## Configuration
+### 1️⃣ Clone the repository
 
-Key Kafka configurations in `application.properties`:
-- `spring.kafka.consumer.bootstrap-servers`: Kafka broker address.
-- `spring.kafka.consumer.group-id`: Consumer group identifier.
-- `spring.kafka.consumer.auto-offset-reset`: How to handle offsets if none exist.
-- `spring.kafka.consumer.value-deserializer`: JSON deserializer for User objects.
-- `spring.kafka.producer.value-serializer`: JSON serializer for User objects.
+```bash
+git clone <repository-url>
+cd demoKafka
+```
+
+### 2️⃣ Build the project
+
+```bash
+./mvnw clean install
+```
+
+### 3️⃣ Run the application
+
+```bash
+./mvnw spring-boot:run
+```
+
+Application runs on:
+
+```
+http://localhost:8080
+```
+
+---
+
+## 🌐 API Endpoints
+
+### 1️⃣ Publish Plain Text Message
+
+- **Method:** GET
+- **URL:** `/api/v1/kafka/publish`
+- **Query Param:** `message`
+
+Example:
+
+```
+http://localhost:8080/api/v1/kafka/publish?message=HelloKafka
+```
+
+---
+
+### 2️⃣ Publish JSON Message
+
+- **Method:** POST
+- **URL:** `/api/v1/kafka/publishJson`
+- **Content-Type:** application/json
+
+Example Body:
+
+```json
+{
+  "id": 1,
+  "firstName": "John",
+  "lastName": "Doe"
+}
+```
+
+Example URL:
+
+```
+http://localhost:8080/api/v1/kafka/publishJson
+```
+
+---
+
+## 🧾 View Messages in Kafka Console
+
+For String topic:
+
+```bash
+bin/kafka-console-consumer.sh --topic firstTopic --from-beginning --bootstrap-server localhost:9092
+```
+
+For JSON topic:
+
+```bash
+bin/kafka-console-consumer.sh --topic jsonTopic --from-beginning --bootstrap-server localhost:9092
+```
+
+Example Output:
+
+```json
+{"id":1,"firstName":"John","lastName":"Doe"}
+```
+
+---
+
+## ⚙️ Kafka Configuration (application.properties)
+
+```properties
+spring.kafka.bootstrap-servers=localhost:9092
+
+# Consumer
+spring.kafka.consumer.group-id=myGroup
+spring.kafka.consumer.auto-offset-reset=earliest
+spring.kafka.consumer.value-deserializer=org.springframework.kafka.support.serializer.JsonDeserializer
+spring.kafka.consumer.properties.spring.json.trusted.packages=com.example.kafka2603.demo
+
+# Producer
+spring.kafka.producer.value-serializer=org.springframework.kafka.support.serializer.JsonSerializer
+```
+
+---
+
+## 🧠 Application Flow
+
+Client → REST Controller → Kafka Producer → Kafka Broker → Kafka Consumer
+
+---
+
+## 📌 Concepts Covered
+
+- Kafka local setup (KRaft mode)
+- Topic creation and consumption
+- JSON serialization in Spring Kafka
+- REST + Kafka integration
+- Consumer groups and offsets (basic)
+
+---
